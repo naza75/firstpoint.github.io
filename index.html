@@ -395,6 +395,7 @@
     const FIRST_POINT_CONFIG = {
       businessName: "First Point Training",
       displayPhone: "+60 19-285 4346",     // How your number appears on the page
+      displayEmail: "nazabiz123@gmail.com",  // How your email appears on the page
       whatsappDigits: "60192854346",       // Country code + number, digits only (no +, spaces, or dashes)
       whatsappMessage: "Hi First Point Training, I'd like to ask about your AI & data training programmes."
     };
@@ -403,6 +404,8 @@
     document.getElementById("brand-name-about").textContent = FIRST_POINT_CONFIG.businessName;
     document.getElementById("brand-name-footer").textContent = FIRST_POINT_CONFIG.businessName;
     document.getElementById("display-phone").textContent = FIRST_POINT_CONFIG.displayPhone;
+    document.getElementById("display-email").textContent = FIRST_POINT_CONFIG.displayEmail;
+    document.getElementById("display-email").href = "mailto:" + FIRST_POINT_CONFIG.displayEmail;
     document.getElementById("call-link").href = "tel:+" + FIRST_POINT_CONFIG.whatsappDigits;
     document.getElementById("whatsapp-link").href =
       "https://wa.me/" + FIRST_POINT_CONFIG.whatsappDigits +
