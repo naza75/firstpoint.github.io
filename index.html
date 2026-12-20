@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>First Point Training — Practical AI &amp; Data Training</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --accent: #0d9488;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      margin-left: 1.25rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .why-strip {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-box {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: 1.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-box p {
+      color: #dbeafe;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo" id="brand-name-nav">First Point Training</a>
+      <nav>
+        <a href="#programs">Programs</a>
+        <a href="#audiences">Who We Train</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="max-width: 100%; padding: 5rem 1.5rem;">
+    <div class="hero-inner">
+      <h1>Practical AI &amp; Data Skills for Every Stage of Life</h1>
+      <p>
+        Hands-on training in AI ecosystems, custom chatbots, AI agents, Microsoft Excel with AI,
+        and Orange data analysis—built for students, office workers, industry teams, and retirees.
+      </p>
+      <div class="btn-group">
+        <a href="#programs" class="btn btn-primary">Explore Programs</a>
+        <a href="#contact" class="btn btn-secondary">Book Training</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <h2 class="section-title">Core Training Tracks</h2>
+    <p class="section-subtitle">
+      Every session is hands-on, jargon-free, and tailored to your group's pace and goals.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <span class="badge">Track 1</span>
+        <h3>AI Ecosystems</h3>
+        <p>Learn how modern AI tools connect across writing, research, planning, and daily workflows—including setting up an in-house AI ecosystem for organizations.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Track 2</span>
+        <h3>Custom Chatbots</h3>
+        <p>Design and prompt helpful no-code or low-code assistants for study support, customer FAQs, internal knowledge bases, and personal productivity.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Track 3</span>
+        <h3>AI Agents</h3>
+        <p>Build automated multi-step helpers that handle repetitive tasks, reminders, and workflow orchestration to save hours every week.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Track 4</span>
+        <h3>Microsoft Excel with AI</h3>
+        <p>Led by an accredited trainer: turn messy spreadsheets into clear summaries, formulas, and interactive dashboards using AI tools in Excel.</p>
+      </div>
+      <div class="card">
+        <span class="badge">Track 5</span>
+        <h3>Orange Data Analysis</h3>
+        <p>Explore data visually with drag-and-drop machine learning workflows in Orange—no coding required—for reporting and real-world decisions.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="why-strip">
+    <section id="audiences">
+      <h2 class="section-title">Who We Train</h2>
+      <p class="section-subtitle">
+        Public workshops, school sessions, and custom in-house corporate training designed for real people.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>School Children &amp; Students</h3>
+          <p>Safe, age-appropriate, project-based workshops that build digital literacy, curiosity, and responsible AI habits.</p>
+        </div>
+        <div class="card">
+          <h3>Office Workers</h3>
+          <p>Practical sessions focused on saving time on spreadsheets, emails, reports, and everyday routine tasks.</p>
+        </div>
+        <div class="card">
+          <h3>Industry Professionals</h3>
+          <p>Deep-dive labs covering custom AI agents, in-house AI ecosystems, and visual data pipelines for business teams.</p>
+        </div>
+        <div class="card">
+          <h3>Retirees &amp; Lifelong Learners</h3>
+          <p>Friendly, small-group guidance for anyone eager to use technology to simplify daily tasks and work more efficiently.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section id="about">
+    <h2 class="section-title">Why Train With <span id="brand-name-about">First Point Training</span></h2>
+    <p class="section-subtitle">
+      Technology should feel empowering, never overwhelming. We focus on practical, learn-by-doing instruction with zero unnecessary jargon.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>100% Hands-On Labs</h3>
+        <p>Leave every session with working prompts, templates, dashboards, or automated workflows you can use right away.</p>
+      </div>
+      <div class="card">
+        <h3>No Coding Required</h3>
+        <p>Our programs start from your current comfort level—whether it is your first AI project or a company-wide rollout.</p>
+      </div>
+      <div class="card">
+        <h3>Flexible Delivery</h3>
+        <p>Available as in-person public workshops, live online classes, or tailored in-house training for companies and schools.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Ready to Get Started?</h2>
+      <p>Call or WhatsApp us to ask about upcoming public classes or custom in-house training for your team.</p>
+      <div class="contact-number" id="display-phone">+60 12-345 6789</div>
+      <div class="btn-group">
+        <a id="call-link" href="tel:+60123456789" class="btn btn-primary">Call Us</a>
+        <a id="whatsapp-link" href="https://wa.me/60123456789" target="_blank" rel="noopener" class="btn btn-secondary">WhatsApp Us</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; <span id="year">2026</span> <span id="brand-name-footer">First Point Training</span>. All rights reserved.
+  </footer>
+
+  <!-- ================================================================
+       EASY EDIT SECTION:
+       Change your details below in one place and save the file.
+       All phone numbers, Call links, and WhatsApp links update automatically.
+       ================================================================ -->
+  <script>
+    const FIRST_POINT_CONFIG = {
+      businessName: "First Point Training",
+      displayPhone: "+60 19-285 4346",     // How your number appears on the page
+      whatsappDigits: "60192854346",       // Country code + number, digits only (no +, spaces, or dashes)
+      whatsappMessage: "Hi First Point Training, I'd like to ask about your AI & data training programs."
+    };
+
+    document.getElementById("brand-name-nav").textContent = FIRST_POINT_CONFIG.businessName;
+    document.getElementById("brand-name-about").textContent = FIRST_POINT_CONFIG.businessName;
+    document.getElementById("brand-name-footer").textContent = FIRST_POINT_CONFIG.businessName;
+    document.getElementById("display-phone").textContent = FIRST_POINT_CONFIG.displayPhone;
+    document.getElementById("call-link").href = "tel:+" + FIRST_POINT_CONFIG.whatsappDigits;
+    document.getElementById("whatsapp-link").href =
+      "https://wa.me/" + FIRST_POINT_CONFIG.whatsappDigits +
+      "?text=" + encodeURIComponent(FIRST_POINT_CONFIG.whatsappMessage);
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
